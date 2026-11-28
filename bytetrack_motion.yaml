@@ -1,0 +1,11 @@
+# ByteTrack settings for this project (RAW_VERSION v2). Copied from ultralytics' bytetrack.yaml; only the thresholds differ.
+# YOLO runs at MODEL_CONF = 0.1 so ByteTrack's second stage can use 0.1-0.3 boxes to KEEP existing tracks alive
+# (dim / occluded cars at night). New tracks still need >= 0.3, so low-confidence boxes never start a track.
+# Any change here alters the stored raw data: bump RAW_VERSION in config.py.
+tracker_type: bytetrack
+track_high_thresh: 0.3   # first-stage association
+track_low_thresh: 0.1    # second-stage association (low-score boxes)
+new_track_thresh: 0.3    # start a new track only above this
+track_buffer: 30         # frames a lost track is kept
+match_thresh: 0.8
+fuse_score: True
